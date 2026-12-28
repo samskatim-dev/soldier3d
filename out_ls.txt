@@ -1,1 +1,12 @@
-ls: cannot access 'out': No such file or directory
+out:
+total 12
+drwxr-xr-x 3 runner runner 4096 Dec 28 13:13 .
+drwxr-xr-x 5 runner runner 4096 Dec 28 13:13 ..
+drwxr-xr-x 2 runner runner 4096 Dec 28 13:14 0
+
+out/0:
+total 2512
+drwxr-xr-x 2 runner runner    4096 Dec 28 13:14 .
+drwxr-xr-x 3 runner runner    4096 Dec 28 13:13 ..
+-rw-r--r-- 1 runner runner  221121 Dec 28 13:13 input.png
+-rw-r--r-- 1 runner runner 2342384 Dec 28 13:14 mesh.glb
