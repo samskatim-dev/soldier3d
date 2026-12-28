@@ -19,7 +19,12 @@ jobs:
           python-version: "3.10"
       - name: Get input
         run: |
-          base64 -d src.b64 > input.webp
+          cat src1.b64 src2.b64 src3.b64 src4.b64 > src_all.b64
+          tr -d '\n\r ' < src_all.b64 > src_clean.b64
+          wc -c src_clean.b64
+          md5sum src_clean.b64 | tee md5.txt
+          grep -q 05ccc980291a266e989e64cfb0947dc0 md5.txt
+          base64 -d src_clean.b64 > input.webp
           python -m pip install --quiet pillow
           python -c "from PIL import Image; im=Image.open('input.webp'); print(im.size, im.mode); im.convert('RGB').save('input.png')"
       - name: Install dependencies
