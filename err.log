@@ -1,0 +1,40 @@
+Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.8/14.8 MB 118.1 MB/s  0:00:00
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading tifffile-2025.5.10-py3-none-any.whl (226 kB)
+Building wheels for collected packages: antlr4-python3-runtime
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=c7c3fe559608bebb2b56ef681352208b339f40af94435533bae138b914dd3de7
+  Stored in directory: /home/runner/.cache/pip/wheels/12/93/dd/1f6a127edc45659556564c5730f6d4e300888f4bca2d4c5a88
+Successfully built antlr4-python3-runtime
+Installing collected packages: glcontext, antlr4-python3-runtime, urllib3, tqdm, safetensors, rpds-py, regex, PyYAML, psutil, platformdirs, Pillow, numpy, moderngl, llvmlite, lazy-loader, imageio-ffmpeg, idna, einops, charset_normalizer, certifi, attrs, xatlas, trimesh, tifffile, scipy, requests, referencing, opencv-python-headless, omegaconf, numba, imageio, scikit-image, pymatting, pooch, jsonschema-specifications, huggingface-hub, tokenizers, jsonschema, transformers, rembg
+  Attempting uninstall: Pillow
+    Found existing installation: pillow 12.3.0
+    Uninstalling pillow-12.3.0:
+      Successfully uninstalled pillow-12.3.0
+  Attempting uninstall: numpy
+    Found existing installation: numpy 1.26.4
+    Uninstalling numpy-1.26.4:
+      Successfully uninstalled numpy-1.26.4
+
+Successfully installed Pillow-10.1.0 PyYAML-6.0.5 antlr4-python3-runtime-4.9.3 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 einops-0.7.0 glcontext-2.5.0 huggingface-hub-0.17.3 idna-3.22 imageio-2.38.0 imageio-ffmpeg-0.8.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lazy-loader-0.6 llvmlite-0.50.0 moderngl-5.10.0 numba-0.68.1 numpy-2.2.6 omegaconf-2.3.0 opencv-python-headless-5.1.0.95 platformdirs-4.12.4 pooch-1.9.0 psutil-7.2.2 pymatting-1.1.16 referencing-0.37.0 regex-2026.9.29 rembg-2.0.69 requests-2.34.2 rpds-py-0.30.0 safetensors-0.8.0 scikit-image-0.25.2 scipy-1.15.3 tifffile-2025.5.10 tokenizers-0.14.1 tqdm-4.70.2 transformers-4.35.0 trimesh-4.0.5 urllib3-2.8.1 xatlas-0.0.9
+Collecting git+https://github.com/tatsy/torchmcubes.git
+  Cloning https://github.com/tatsy/torchmcubes.git to /tmp/pip-req-build-v1ro3mx3
+  Running command git clone --filter=blob:none --quiet https://github.com/tatsy/torchmcubes.git /tmp/pip-req-build-v1ro3mx3
+  Resolved https://github.com/tatsy/torchmcubes.git to commit a9ac95aa329957ba646e7bb057f825f5dfa77f38
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  error: backend-unavailable
+  
+  × Cannot import build backend 'scikit_build_core.build'.
+  ╰─> ModuleNotFoundError: No module named 'scikit_build_core'
+  
+  note: This is likely not a problem with pip.
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> from git+https://github.com/tatsy/torchmcubes.git
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
