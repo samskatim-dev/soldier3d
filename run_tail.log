@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/tsr/run.py", line 7, in <module>
+    import rembg
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/rembg/__init__.py", line 5, in <module>
+    from .bg import remove
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/rembg/bg.py", line 7, in <module>
+    import onnxruntime as ort
+ModuleNotFoundError: No module named 'onnxruntime'
