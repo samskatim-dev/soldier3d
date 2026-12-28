@@ -30,6 +30,7 @@ jobs:
             git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git /tmp/tsr
             grep -v -E 'torchmcubes|gradio' /tmp/tsr/requirements.txt > /tmp/req.txt
             pip install -r /tmp/req.txt
+            pip install onnxruntime
             pip install "scikit-build-core>=1.0" "pybind11>=2.10" "ninja"
             pip install --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
             pip install "numpy<2"
