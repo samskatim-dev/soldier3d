@@ -30,7 +30,9 @@ jobs:
             git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git /tmp/tsr
             grep -v -E 'torchmcubes|gradio' /tmp/tsr/requirements.txt > /tmp/req.txt
             pip install -r /tmp/req.txt
+            pip install "scikit-build-core>=1.0" "pybind11>=2.10" "ninja"
             pip install --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
+            pip install "numpy<2"
           } > /tmp/install.log 2>&1 || { tail -40 /tmp/install.log > err.log; exit 1; }
       - name: Run TripoSR
         run: |
@@ -38,7 +40,7 @@ jobs:
           EXTRA=""
           if [ "${{ inputs.bake }}" = "1" ]; then EXTRA="--bake-texture --texture-resolution 1024"; fi
           cd /tmp/tsr
-          { python run.py $GITHUB_WORKSPACE/input.png --output-dir $GITHUB_WORKSPACE/out --model-save-format glb --mc-resolution 256 --chunk-size 4096 $EXTRA 2>&1 || { tail -40 /tmp/run.log > $GITHUB_WORKSPACE/err.log; exit 1; }; } | tee /tmp/run.log | tail -80 > $GITHUB_WORKSPACE/run_tail.log
+          python run.py $GITHUB_WORKSPACE/input.png --output-dir $GITHUB_WORKSPACE/out --model-save-format glb --mc-resolution 256 --chunk-size 4096 $EXTRA 2>&1 | tee /tmp/run.log | tail -80 > $GITHUB_WORKSPACE/run_tail.log
       - name: Save result
         if: always()
         run: |
