@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>مجسّم الجندي — 3D Viewer</title>
+<style>
+  :root { --bg:#16110d; --panel:#211913; --line:#3a2c20; --gold:#d8a55a; --ink:#f2e6d2; --dim:#a8967f; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  #stage { position:absolute; inset:0; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  #hud { position:absolute; right:16px; top:14px; font-size:12.5px; color:var(--dim); line-height:1.6;
+    text-shadow:0 1px 3px rgba(0,0,0,.8); pointer-events:none; }
+  #hud b { color:var(--gold); font-size:17px; display:block; margin-bottom:2px; }
+  #ctrl { position:absolute; right:14px; bottom:16px; display:flex; gap:8px; z-index:4; }
+  #ctrl button, #ctrl a { padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18);
+    background:rgba(28,21,15,.78); color:var(--ink); font-size:13px; text-decoration:none; cursor:pointer; }
+  #status { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:var(--dim); font-size:14px; pointer-events:none; }
+  #hint { position:absolute; left:16px; bottom:18px; color:var(--dim); font-size:12px; pointer-events:none; opacity:.8; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">
+  <b>مجسّم الجندي</b>
+  116,972 مثلث · 58,606 رأس · 2.34 ميغا · طول 1.8 م<br>
+  من صورة واحدة · ألوان vertex (بلا خامة) · Y-up والقاعدة على الأرض
+</div>
+<div id="status">جارٍ التحميل…</div>
+<div id="hint">اسحب للتدوير · بإصبعين للتكبير</div>
+<div id="ctrl">
+  <button id="spin" type="button">إيقاف الدوران</button>
+  <a id="dl" href="soldier.glb" download="soldier.glb">تنزيل GLB</a>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const statusEl = document.getElementById('status');
+const spinBtn = document.getElementById('spin');
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x16110d);
+scene.fog = new THREE.Fog(0x16110d, 6, 14);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
+
+const camera = new THREE.PerspectiveCamera(34, 1, 0.02, 50);
+camera.position.set(1.1, 1.35, 3.3);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.autoRotate = true; controls.autoRotateSpeed = 1.4;
+controls.minDistance = 1.0; controls.maxDistance = 8;
+controls.target.set(0, 0.92, 0);
+
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x241a12, 0.75));
+const key = new THREE.DirectionalLight(0xffe3bd, 2.6);
+key.position.set(-2.0, 3.2, 2.6);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.near = 0.5; key.shadow.camera.far = 10;
+key.shadow.camera.left = -1.6; key.shadow.camera.right = 1.6;
+key.shadow.camera.top = 2.4; key.shadow.camera.bottom = -0.4;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xbcd4ff, 0.7); fill.position.set(2.6, 1.2, 1.4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffd9a0, 0.9); rim.position.set(0.4, 1.6, -3.0); scene.add(rim);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(4.5, 64),
+  new THREE.MeshStandardMaterial({ color:0x241b14, roughness:0.95, metalness:0.0 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const loader = new GLTFLoader();
+loader.load('soldier.glb', (gltf) => {
+  const root = gltf.scene;
+  root.traverse(o => {
+    if (o.isMesh) {
+      o.castShadow = true; o.receiveShadow = true;
+      if (o.material) {
+        o.material.metalness = 0.0; o.material.roughness = 0.9;
+        o.material.vertexColors = true; o.material.flatShading = false;
+        o.material.needsUpdate = true;
+      }
+    }
+  });
+  scene.add(root);
+  statusEl.style.display = 'none';
+  window.__ready = true;
+}, undefined, (e) => { statusEl.textContent = 'تعذّر تحميل المجسّم'; console.error(e); });
+
+spinBtn.onclick = () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.textContent = controls.autoRotate ? 'إيقاف الدوران' : 'تشغيل الدوران';
+};
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
